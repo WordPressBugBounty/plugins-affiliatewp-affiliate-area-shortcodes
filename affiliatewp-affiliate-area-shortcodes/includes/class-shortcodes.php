@@ -1,5 +1,10 @@
 <?php
 
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class AffiliateWP_AAS {
 
 	public function __construct() {
@@ -148,7 +153,8 @@ class AffiliateWP_AAS {
 
     	$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	// Rendered tab HTML carries visitor data (campaigns, URLs, referrers), so return it as core's Affiliate Area does, never re-parsed as shortcodes.
+    	return $content;
     }
 
     /**
@@ -172,7 +178,7 @@ class AffiliateWP_AAS {
 
     	$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	return $content;
     }
 
 
@@ -197,7 +203,7 @@ class AffiliateWP_AAS {
 
     	$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	return $content;
     }
 
 
@@ -222,7 +228,7 @@ class AffiliateWP_AAS {
 
     	$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	return $content;
     }
 
 
@@ -247,7 +253,7 @@ class AffiliateWP_AAS {
 
     	$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	return $content;
     }
 
 
@@ -272,7 +278,7 @@ class AffiliateWP_AAS {
 
     	$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	return $content;
     }
 
     /**
@@ -296,7 +302,7 @@ class AffiliateWP_AAS {
 
     	$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	return $content;
     }
 
 	/**
@@ -320,7 +326,7 @@ class AffiliateWP_AAS {
 
 		$content = ob_get_clean();
 
-		return do_shortcode( $content );
+		return $content;
 	}
 
     /**
@@ -466,11 +472,11 @@ class AffiliateWP_AAS {
 			<table class="affwp-table">
 				<thead>
 					<tr>
-						<th><?php _e( 'Campaign', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
-						<th><?php _e( 'Visits', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
-						<th><?php _e( 'Unique Links', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
-						<th><?php _e( 'Converted', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
-						<th><?php _e( 'Conversion Rate', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
+						<th><?php esc_html_e( 'Campaign', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
+						<th><?php esc_html_e( 'Visits', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
+						<th><?php esc_html_e( 'Unique Links', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
+						<th><?php esc_html_e( 'Converted', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
+						<th><?php esc_html_e( 'Conversion Rate', 'affiliatewp-affiliate-area-shortcodes' ); ?></th>
 					</tr>
 				</thead>
 
@@ -478,7 +484,7 @@ class AffiliateWP_AAS {
 					<?php if( $campaigns = affwp_get_affiliate_campaigns( affwp_get_affiliate_id() ) ) : ?>
 						<?php foreach( $campaigns as $campaign ) : ?>
 							<tr>
-								<td><?php echo ! empty( $campaign->campaign ) ? esc_html( $campaign->campaign ) : __( 'None set', 'affiliatewp-affiliate-area-shortcodes' ); ?></td>
+								<td><?php echo ! empty( $campaign->campaign ) ? esc_html( $campaign->campaign ) : esc_html__( 'None set', 'affiliatewp-affiliate-area-shortcodes' ); ?></td>
 								<td><?php echo esc_html( $campaign->visits ); ?></td>
 								<td><?php echo esc_html( $campaign->unique_visits ); ?></td>
 								<td><?php echo esc_html( $campaign->referrals ); ?></td>
@@ -487,7 +493,7 @@ class AffiliateWP_AAS {
 						<?php endforeach; ?>
 					<?php else : ?>
 						<tr>
-							<td colspan="5"><?php _e( 'You have no referrals or visits that included a campaign name.', 'affiliatewp-affiliate-area-shortcodes' ); ?></td>
+							<td colspan="5"><?php esc_html_e( 'You have no referrals or visits that included a campaign name.', 'affiliatewp-affiliate-area-shortcodes' ); ?></td>
 						</tr>
 					<?php endif; ?>
 				</tbody>
@@ -501,7 +507,8 @@ class AffiliateWP_AAS {
 
 		$content = ob_get_clean();
 
-    	return do_shortcode( $content );
+    	// Rendered tab HTML carries visitor data (campaigns, URLs, referrers), so return it as core's Affiliate Area does, never re-parsed as shortcodes.
+    	return $content;
     }
 
 	/**
@@ -566,7 +573,9 @@ class AffiliateWP_AAS {
 			$content = affiliate_wp()->affiliates->get_affiliate_name( affwp_get_affiliate_id() );
 		}
 
-		return do_shortcode( $content );
+		// The affiliate name is user data, not shortcode content: escape it for output rather
+		// than re-parsing it through do_shortcode().
+		return esc_html( $content );
     }
 
 	/**
@@ -585,7 +594,9 @@ class AffiliateWP_AAS {
 		$current_user = wp_get_current_user();
 		$content      = $current_user->user_url;
 
-		return do_shortcode( $content );
+		// The affiliate website is user data, not shortcode content: escape it as a URL rather
+		// than re-parsing it through do_shortcode().
+		return esc_url( $content );
 	}
 
 	/**
@@ -608,9 +619,7 @@ class AffiliateWP_AAS {
 			'profile_updated'  => __( 'Your affiliate profile has been updated', 'affiliatewp-affiliate-area-shortcodes' )
 		), $atts, 'affiliate_area_notices' );
 
-		if ( ! empty( $_GET['affwp_notice'] ) && 'profile-updated' == $_GET['affwp_notice'] ) {
-			$notice = $atts['profile_updated'];
-		}
+		$notice = '';
 
 		if ( 'pending' == affwp_get_affiliate_status( affwp_get_affiliate_id() ) ) {
 			$notice = $atts['pending'];
@@ -618,15 +627,17 @@ class AffiliateWP_AAS {
 			$notice = $atts['inactive'];
 		} elseif ( 'rejected' == affwp_get_affiliate_status( affwp_get_affiliate_id() ) ) {
 			$notice = $atts['rejected'];
-		} else {
-			$notice = '';
+		} elseif ( ! empty( $_GET['affwp_notice'] )
+			&& 'profile-updated' === sanitize_key( wp_unslash( $_GET['affwp_notice'] ) ) ) {
+			$notice = $atts['profile_updated'];
 		}
 
 		ob_start();
 
+		// Notice text comes from shortcode attributes: keep the HTML a post author may use, strip the rest.
 		if ( $notice ): ?>
 
-		<p class="affwp-notice"><?php echo $notice; ?></p>
+		<p class="affwp-notice"><?php echo wp_kses_post( $notice ); ?></p>
 
 		<?php endif;
 

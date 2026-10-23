@@ -40,7 +40,7 @@ if ( ! class_exists( 'AffiliateWP_Affiliate_Area_Shortcodes' ) ) {
 		 *
 		 * @since 1.1
 		 */
-		private $version = '1.3.1';
+		private $version = '';
 
 		/**
 		 * Main plugin file.
@@ -67,7 +67,8 @@ if ( ! class_exists( 'AffiliateWP_Affiliate_Area_Shortcodes' ) ) {
 			if ( ! isset( self::$instance ) && ! ( self::$instance instanceof AffiliateWP_Affiliate_Area_Shortcodes ) ) {
 
 				self::$instance = new AffiliateWP_Affiliate_Area_Shortcodes;
-				self::$instance->file = $file;
+				self::$instance->file    = $file;
+				self::$instance->version = get_plugin_data( self::$instance->file, false, false )['Version'] ?? '';
 				self::$instance->setup_constants();
 				self::$instance->load_textdomain();
 				self::$instance->includes();
@@ -90,7 +91,7 @@ if ( ! class_exists( 'AffiliateWP_Affiliate_Area_Shortcodes' ) ) {
 		 */
 		public function __clone() {
 			// Cloning instances of the class is forbidden.
-			_doing_it_wrong( __FUNCTION__, __( 'Cheatin&#8217; huh?', 'affiliatewp-affiliate-area-shortcodes' ), '1.0' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'affiliatewp-affiliate-area-shortcodes' ), '1.0' );
 		}
 
 		/**
@@ -102,7 +103,7 @@ if ( ! class_exists( 'AffiliateWP_Affiliate_Area_Shortcodes' ) ) {
 		 */
 		public function __wakeup() {
 			// Unserializing instances of the class is forbidden.
-			_doing_it_wrong( __FUNCTION__, __( 'Cheatin&#8217; huh?', 'affiliatewp-affiliate-area-shortcodes' ), '1.0' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'affiliatewp-affiliate-area-shortcodes' ), '1.0' );
 		}
 
 		/**

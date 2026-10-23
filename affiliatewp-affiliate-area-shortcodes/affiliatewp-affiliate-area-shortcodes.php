@@ -5,9 +5,11 @@
  * Description: Provides shortcodes for each tab of the Affiliate Area + other useful shortcodes
  * Author: AffiliateWP
  * Author URI: https://affiliatewp.com
- * Version: 1.3.1
+ * Version: 1.3.2
  * Text Domain: affiliatewp-affiliate-area-shortcodes
  * Domain Path: languages
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
  * AffiliateWP is distributed under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 2 of the License, or

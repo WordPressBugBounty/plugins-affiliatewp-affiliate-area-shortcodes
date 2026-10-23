@@ -2,9 +2,9 @@
 Contributors: sumobi
 Tags: affiliate, affiliate area, shortcodes
 Requires at least: 5.2
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,6 +106,9 @@ Allows an affiliate to see their commission rate.
 OR you can just install it with WordPress by going to Plugins &rarr; Add New &rarr; and type this plugin's name
 
 == Changelog ==
+
+= 1.3.2 =
+* Changed: Strengthened security across the plugin, including how affiliate details and Affiliate Area notices are displayed.
 
 = 1.3.1 =
 * New: Requires PHP 7.4 minimum

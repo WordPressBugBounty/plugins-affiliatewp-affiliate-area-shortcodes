@@ -114,7 +114,10 @@ class AffiliateWP_Activation {
 				<div>
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="0" fill="none" width="24" height="24"/><g><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15h-2v-2h2v2zm0-4h-2l-.5-6h3l-.5 6z"/></g></svg>
 					<span>
-						<?php echo sprintf( __( '%s requires AffiliateWP. %s to create a powerful affiliate program for WordPress.', 'affiliatewp-affiliate-area-shortcodes' ), $this->plugin_name, '<a href="https://affiliatewp.com/pricing/" title="AffiliateWP" target="_blank">Get AffiliateWP</a>' ); ?>
+						<?php
+						/* translators: 1: Plugin name, 2: "Get AffiliateWP" link to the AffiliateWP pricing page. */
+						echo wp_kses_post( sprintf( __( '%1$s requires AffiliateWP. %2$s to create a powerful affiliate program for WordPress.', 'affiliatewp-affiliate-area-shortcodes' ), esc_html( $this->plugin_name ), '<a href="https://affiliatewp.com/pricing/" title="AffiliateWP" target="_blank">Get AffiliateWP</a>' ) );
+						?>
 					</span>
 				</div>
 			</div>
@@ -123,11 +126,11 @@ class AffiliateWP_Activation {
 					<div class="affwp-banner__logo">
 						<img class="" src="<?php echo esc_url( plugins_url( 'lib/affwp/images/affwp-logo.svg', __FILE__ ) ); ?>" />
 					</div>
-					<h2 class="affwp-banner__title"><?php esc_html_e( 'Grow Your Revenue with AffiliateWP', 'affiliate-wp' ); ?></h2>
-					<p class="affwp-banner__text"><?php esc_html_e( 'AffiliateWP provides a complete affiliate management system for your WordPress website that seamlessly integrates with all major WordPress e-commerce and membership platforms.', 'affiliate-wp' ); ?></p>
+					<h2 class="affwp-banner__title"><?php esc_html_e( 'Grow Your Revenue with AffiliateWP', 'affiliatewp-affiliate-area-shortcodes' ); ?></h2>
+					<p class="affwp-banner__text"><?php esc_html_e( 'AffiliateWP provides a complete affiliate management system for your WordPress website that seamlessly integrates with all major WordPress e-commerce and membership platforms.', 'affiliatewp-affiliate-area-shortcodes' ); ?></p>
 					<div class="affwp-banner__footer">
 						<a href="<?php echo esc_url( 'https://affiliatewp.com/pricing/' ); ?>" target="_blank" class="affwp-banner-cta-button">
-							<?php esc_html_e( 'Get AffiliateWP', 'affiliate-wp' ); ?>
+							<?php esc_html_e( 'Get AffiliateWP', 'affiliatewp-affiliate-area-shortcodes' ); ?>
 						</a>
 					</div>
 				</div>
@@ -179,7 +182,8 @@ class AffiliateWP_Activation {
 	public function missing_affiliatewp_notice() {
 
 		if ( $this->has_affiliatewp ) {
-			echo '<div class="error"><p>' . sprintf( __( '%s requires %s. Please activate it to continue.', 'affiliatewp-affiliate-area-shortcodes' ), $this->plugin_name, '<a href="https://affiliatewp.com/pricing/" title="AffiliateWP" target="_blank">AffiliateWP</a>' ) . '</p></div>';
+			/* translators: 1: Plugin name, 2: link to the AffiliateWP pricing page. */
+			echo '<div class="error"><p>' . wp_kses_post( sprintf( __( '%1$s requires %2$s. Please activate it to continue.', 'affiliatewp-affiliate-area-shortcodes' ), esc_html( $this->plugin_name ), '<a href="https://affiliatewp.com/pricing/" title="AffiliateWP" target="_blank">AffiliateWP</a>' ) ) . '</p></div>';
 
 		} else {
 			$this->render_banner();
