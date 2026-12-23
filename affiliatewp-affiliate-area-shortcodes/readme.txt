@@ -108,7 +108,7 @@ OR you can just install it with WordPress by going to Plugins &rarr; Add New &ra
 == Changelog ==
 
 = 1.3.2 =
-* Changed: Strengthened security across the plugin, including how affiliate details and Affiliate Area notices are displayed.
+* Changed: Strengthened security across the plugin
 
 = 1.3.1 =
 * New: Requires PHP 7.4 minimum
